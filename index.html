@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Пътеводител за планински преходи в България с филтри и калкулатор за време и вода.">
+  <meta name="description" content="Планински маршрути в България, разкази от екскурзовод, прогноза за времето и калкулатор за планиране на преходи.">
   <title>Планински пътеки: начало</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -11,11 +11,26 @@
 <body>
   <a class="skip" href="#main">Към съдържанието</a>
   <header class="site-header">
-    <div class="weather-ticker" aria-label="Текущи температури в районите на маршрутите">
-    <div id="weather-ticker-track" class="weather-ticker-track">
-      <span class="ticker-item">Зареждам актуални температури за районите...</span>
+    <div id="mountain-weather-bar" class="mwb" aria-label="Планинско време на живо">
+      <div class="mwb-inner">
+        <div class="mwb-top">
+          <div class="mwb-title-wrap">
+            <span class="mwb-icon" aria-hidden="true">⛅</span>
+            <span class="mwb-title">ПЛАНИНСКО ВРЕМЕ</span>
+            <span class="mwb-badge">LIVE WEATHER</span>
+          </div>
+          <span id="mwb-updated" class="mwb-updated">Зареждане...</span>
+        </div>
+
+        <div id="mwb-cards" class="mwb-cards" role="list">
+          <div class="mwb-card mwb-loading" role="listitem">
+            <span>Зареждам метеорологични данни...</span>
+          </div>
+        </div>
+
+        <p class="mwb-sub">Метеорологични данни за избрани планински локации</p>
+      </div>
     </div>
-  </div>
     <div class="bar">
       <a class="brand" href="index.html">Планински пътеки</a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Меню</button>
@@ -30,56 +45,78 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero hero-showcase" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
-        <div>
-          <h1>Планините на България, преди да тръгнеш</h1>
-          <p class="lead">Избери маршрут по трудност и изчисли колко време и вода да планираш за прехода.</p>
+        <div class="hero-copy">
+          <p class="eyebrow">ИЗСЛЕДВАЙ • ВЪРВИ • ОТКРИВАЙ</p>
+          <h1 id="hero-title">Твоето следващо приключение те очаква</h1>
+          <p class="lead">Открий знакови планински маршрути, прочети разказа на екскурзовода и изчисли реалното време и вода за прехода.</p>
           <div class="btns">
-            <a class="btn btn-primary" href="routes.html">Разгледай маршрутите</a>
-            <a class="btn btn-ghost" href="planner.html">Изчисли прехода</a>
+            <a class="btn btn-primary" href="routes.html">Разгледай маршрутите →</a>
+            <a class="btn btn-ghost" href="planner.html">Планирай преход</a>
           </div>
         </div>
-        <aside class="feature" aria-labelledby="feature-title">
-          <p class="tag tag-hard">Труден</p>
-          <h2 id="feature-title">Маршрут на седмицата: Мусала</h2>
-          <p>Най-високият връх на Балканите е 2925 м. Тръгни рано и провери времето.</p>
-          <a class="btn btn-primary" href="planner.html">Планирай изкачването</a>
+
+        <aside class="spotlight-card" aria-label="Препоръчан маршрут">
+          <img src="images/ezera.jpg" alt="Седемте рилски езера в Рила">
+          <div class="spotlight-body">
+            <span class="spotlight-badge">Препоръчан маршрут</span>
+            <h2>Седемте рилски езера</h2>
+            <p class="spotlight-loc">Северозападна Рила • ~10 км • ~450 м изкачване</p>
+            <p>Ледников циркус с панорамни гледки към стъпаловидно разположените езера и чист високопланински въздух.</p>
+            <a class="btn btn-primary btn-sm" href="route.html?id=ezera">Отвори разказа →</a>
+          </div>
         </aside>
+      </div>
+
+      <ul class="stats hero-stats" aria-label="Ключови данни">
+        <li><strong>6</strong><span>подбрани маршрута</span></li>
+        <li><strong>2925 м</strong><span>най-висока точка (Мусала)</span></li>
+        <li><strong>3 нива</strong><span>лесни, средни и трудни</span></li>
+        <li><strong>На живо</strong><span>прогноза за времето</span></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">Как да подготвиш прехода си</h2>
+        <ol class="steps">
+          <li>
+            <p class="num">01</p>
+            <h3>Избери маршрут</h3>
+            <p>Филтрирай по трудност, търси по име или подреди пътеките по дължина и денивелация.</p>
+          </li>
+          <li>
+            <p class="num">02</p>
+            <h3>Прочети разказа на екскурзовода</h3>
+            <p>Виж ключови факти, особености на терена, съвети за екипировка и актуално време в района.</p>
+          </li>
+          <li>
+            <p class="num">03</p>
+            <h3>Сметни времето и водата</h3>
+            <p>Въведи темпо, час на тръгване и температура, за да видиш ориентировъчен час на връщане.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <ul class="stats" aria-label="Сайтът в числа">
-      <li><strong>6</strong><span>маршрута</span></li>
-      <li><strong>2925 м</strong><span>най-висок връх</span></li>
-      <li><strong>3</strong><span>нива на трудност</span></li>
-      <li><strong>1</strong><span>калкулатор за преход</span></li>
-    </ul>
-
-    <section class="wrap section" aria-labelledby="how-title">
-      <h2 id="how-title">Как работи</h2>
-      <ol class="steps">
-        <li class="panel"><p class="num">01</p><h3>Разгледай</h3><p>Шест примерни маршрута с дължина, денивелация и трудност.</p></li>
-        <li class="panel"><p class="num">02</p><h3>Филтрирай</h3><p>Търси по име, избери трудност и подреди по дължина или денивелация.</p></li>
-        <li class="panel"><p class="num">03</p><h3>Планирай</h3><p>Въведи параметрите и виж времето, часа на пристигане и водата.</p></li>
-      </ol>
-    </section>
-
-    <section class="wrap section" aria-labelledby="safe-title">
-      <div class="split">
-        <div>
-          <h2 id="safe-title">Тръгни подготвен</h2>
-          <p>Планината е красива, но времето се променя бързо. Проверявай прогнозата и се връщай, преди да се стъмни.</p>
-          <a class="btn btn-dark" href="routes.html">Избери маршрут</a>
+    <section class="section" aria-labelledby="safety-title">
+      <div class="wrap split">
+        <div class="panel">
+          <h2 id="safety-title">Преди да тръгнеш в планината</h2>
+          <ul class="checklist">
+            <li>Тръгвай рано, за да избегнеш следобедната облачност, вятър или превалявания.</li>
+            <li>Носи ветровка, достатъчно вода, слънцезащита и заредена батерия на телефона.</li>
+            <li>Движи се само по маркираните пътеки и пази високопланинската природа.</li>
+          </ul>
         </div>
         <div class="panel">
-          <h3>Какво да вземеш</h3>
-          <ul class="checklist">
-            <li>Около 1,5 литра вода на човек.</li>
-            <li>Удобни обувки и дреха срещу вятър и дъжд.</li>
-            <li>Карта или офлайн навигация и зареден телефон.</li>
-            <li>Кажи на близки накъде тръгваш и кога ще се върнеш.</li>
-          </ul>
+          <h3>Готов ли си за следващия връх?</h3>
+          <p>Отвори пълния списък с маршрути или премини директно към калкулатора за планиране на прехода.</p>
+          <div class="btns">
+            <a class="btn btn-primary" href="routes.html">Всички маршрути</a>
+            <a class="btn btn-dark" href="planner.html">Калкулатор</a>
+          </div>
         </div>
       </div>
     </section>

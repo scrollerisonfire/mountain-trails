@@ -11,11 +11,26 @@
 <body>
   <a class="skip" href="#main">Към съдържанието</a>
   <header class="site-header">
-    <div class="weather-ticker" aria-label="Текущи температури в районите на маршрутите">
-    <div id="weather-ticker-track" class="weather-ticker-track">
-      <span class="ticker-item">Зареждам актуални температури за районите...</span>
+    <div id="mountain-weather-bar" class="mwb" aria-label="Планинско време на живо">
+      <div class="mwb-inner">
+        <div class="mwb-top">
+          <div class="mwb-title-wrap">
+            <span class="mwb-icon" aria-hidden="true">⛅</span>
+            <span class="mwb-title">ПЛАНИНСКО ВРЕМЕ</span>
+            <span class="mwb-badge">LIVE WEATHER</span>
+          </div>
+          <span id="mwb-updated" class="mwb-updated">Зареждане...</span>
+        </div>
+
+        <div id="mwb-cards" class="mwb-cards" role="list">
+          <div class="mwb-card mwb-loading" role="listitem">
+            <span>Зареждам метеорологични данни...</span>
+          </div>
+        </div>
+
+        <p class="mwb-sub">Метеорологични данни за избрани планински локации</p>
+      </div>
     </div>
-  </div>
     <div class="bar">
       <a class="brand" href="index.html">Планински пътеки</a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Меню</button>
@@ -37,71 +52,147 @@
       </div>
     </section>
 
-    <div class="planner">
-      <form id="hike-form" class="panel" novalidate>
-        <h2>Параметри</h2>
-        <div class="field">
-          <label for="preset">Готов маршрут (по избор)</label>
-          <select id="preset" name="preset">
-            <option value="">Въвеждам ръчно</option>
-            <option value="chernivrah" data-km="12" data-gain="500">Черни връх, Витоша</option>
-            <option value="belogradchik" data-km="5" data-gain="150">Белоградчишки скали</option>
-            <option value="ezera" data-km="10" data-gain="450">Седемте рилски езера</option>
-            <option value="malyovitsa" data-km="11" data-gain="800">Мальовица, Рила</option>
-            <option value="vihren" data-km="14" data-gain="1100">Вихрен, Пирин</option>
-            <option value="musala" data-km="17" data-gain="1000">Мусала, Рила</option>
-          </select>
-        </div>
-        <div class="field">
-          <button type="button" id="fetch-weather" class="btn btn-dark">Провери времето за района</button>
-          <p id="weather-status" class="note" aria-live="polite">Избери готов маршрут и натисни бутона за прогноза.</p>
-        </div>
-        <div class="row">
-          <div class="field">
-            <label for="distance-km">Разстояние (км)</label>
-            <input type="number" id="distance-km" name="distance" step="0.1" min="0.5" max="100" value="8" required>
+    <div class="planner planner-studio">
+      <section class="panel planner-board" aria-labelledby="board-title">
+        <div class="board-head">
+          <div>
+            <span class="board-kicker">Маршрутна схема</span>
+            <h2 id="board-title">Профил и контролни точки</h2>
           </div>
-          <div class="field">
-            <label for="elevation-m">Положителна денивелация (м)</label>
-            <input type="number" id="elevation-m" name="elevation" step="10" min="0" max="5000" value="500" required>
+          <a class="btn btn-dark btn-sm" href="routes.html">Всички маршрути</a>
+        </div>
+
+        <div class="trail-canvas" role="region" aria-label="Схема на контролните точки по маршрута">
+          <svg class="trail-svg" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+            <path class="trail-path" d="M 55 175 C 165 160, 200 110, 295 118 C 390 125, 430 62, 545 48"></path>
+          </svg>
+          <div class="trail-node node-1">
+            <span class="node-dot">1</span>
+            <span class="node-label">Начало</span>
+          </div>
+          <div class="trail-node node-2">
+            <span class="node-dot">2</span>
+            <span class="node-label">Междинна точка</span>
+          </div>
+          <div class="trail-node node-3">
+            <span class="node-dot">3</span>
+            <span class="node-label">Връх / Цел</span>
           </div>
         </div>
-        <div class="row">
+
+        <div class="board-metrics">
+          <div class="metric-box">
+            <span>Разстояние</span>
+            <strong id="board-km">8 км</strong>
+          </div>
+          <div class="metric-box">
+            <span>Денивелация</span>
+            <strong id="board-gain">500 м</strong>
+          </div>
+          <div class="metric-box">
+            <span>Температура</span>
+            <strong id="board-temp">20 °C</strong>
+          </div>
+          <div class="metric-box">
+            <span>Тръгване</span>
+            <strong id="board-start">08:00</strong>
+          </div>
+        </div>
+
+        <div class="checkpoint-list" aria-label="Етапи на прехода">
+          <h3>Ключови етапи</h3>
+          <ol class="checkpoints">
+            <li>
+              <span class="cp-badge">1</span>
+              <div>
+                <strong>Старт и загрявка</strong>
+                <p>Проверка на екипировката, маркировката и темпото от първите минути.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cp-badge">2</span>
+              <div>
+                <strong>Основно изкачване / открит участък</strong>
+                <p>Следи вятъра, хидратацията и сцеплението по камъни или пътека.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cp-badge">3</span>
+              <div>
+                <strong>Върхова точка и връщане</strong>
+                <p>Съобрази оставащото време за слизане преди залез или промяна на времето.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="planner-side">
+        <form id="hike-form" class="panel" novalidate>
+          <h2>Параметри</h2>
           <div class="field">
-            <label for="pace-level">Темпо на ходене</label>
-            <select id="pace-level" name="pace">
-              <option value="leisure">Спокойно (3,5 км/ч)</option>
-              <option value="standard" selected>Стандартно (4,5 км/ч)</option>
-              <option value="fast">Бързо (5,5 км/ч)</option>
+            <label for="preset">Готов маршрут (по избор)</label>
+            <select id="preset" name="preset">
+              <option value="">Въвеждам ръчно</option>
+              <option value="chernivrah" data-km="12" data-gain="500">Черни връх, Витоша</option>
+              <option value="belogradchik" data-km="5" data-gain="150">Белоградчишки скали</option>
+              <option value="ezera" data-km="10" data-gain="450">Седемте рилски езера</option>
+              <option value="malyovitsa" data-km="11" data-gain="800">Мальовица, Рила</option>
+              <option value="vihren" data-km="14" data-gain="1100">Вихрен, Пирин</option>
+              <option value="musala" data-km="17" data-gain="1000">Мусала, Рила</option>
             </select>
           </div>
           <div class="field">
-            <label for="temperature-c">Очаквана температура (°C)</label>
-            <input type="number" id="temperature-c" name="temperature" step="1" min="-15" max="45" value="20" required>
+            <button type="button" id="fetch-weather" class="btn btn-dark">Провери времето за района</button>
+            <p id="weather-status" class="note" aria-live="polite">Избери готов маршрут и натисни бутона за прогноза.</p>
           </div>
-        </div>
-        <div class="field">
-          <label for="start-time">Час на тръгване</label>
-          <input type="time" id="start-time" name="start" value="08:00" required>
-        </div>
-        <div class="btns">
-          <button type="submit" class="btn btn-primary">Изчисли</button>
-          <button type="reset" class="btn btn-dark">Изчисти</button>
-        </div>
-      </form>
+          <div class="row">
+            <div class="field">
+              <label for="distance-km">Разстояние (км)</label>
+              <input type="number" id="distance-km" name="distance" step="0.1" min="0.5" max="100" value="8" required>
+            </div>
+            <div class="field">
+              <label for="elevation-m">Положителна денивелация (м)</label>
+              <input type="number" id="elevation-m" name="elevation" step="10" min="0" max="5000" value="500" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="pace-level">Темпо на ходене</label>
+              <select id="pace-level" name="pace">
+                <option value="leisure">Спокойно (3,5 км/ч)</option>
+                <option value="standard" selected>Стандартно (4,5 км/ч)</option>
+                <option value="fast">Бързо (5,5 км/ч)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="temperature-c">Очаквана температура (°C)</label>
+              <input type="number" id="temperature-c" name="temperature" step="1" min="-15" max="45" value="20" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="start-time">Час на тръгване</label>
+            <input type="time" id="start-time" name="start" value="08:00" required>
+          </div>
+          <div class="btns">
+            <button type="submit" class="btn btn-primary">Изчисли</button>
+            <button type="reset" class="btn btn-dark">Изчисти</button>
+          </div>
+        </form>
 
-      <aside class="panel result" aria-labelledby="res-title" aria-live="polite">
-        <h2 id="res-title">Резултат</h2>
-        <p id="placeholder">Попълни стойностите и натисни „Изчисли“.</p>
-        <p id="form-error" class="error" role="alert" hidden></p>
-        <dl id="result-box" hidden>
-          <div><dt>Време за движение</dt><dd id="out-time"></dd></div>
-          <div><dt>Пристигане</dt><dd id="out-arrival"></dd></div>
-          <div><dt>Вода за един човек</dt><dd id="out-water"></dd></div>
-        </dl>
-        <p id="out-note" class="note"></p>
-        <p id="out-advice" class="note" aria-live="polite"></p>
-      </aside>
+        <aside class="panel result" aria-labelledby="res-title" aria-live="polite">
+          <h2 id="res-title">Резултат</h2>
+          <p id="placeholder">Попълни стойностите и натисни „Изчисли“.</p>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <dl id="result-box" hidden>
+            <div><dt>Време за движение</dt><dd id="out-time"></dd></div>
+            <div><dt>Пристигане</dt><dd id="out-arrival"></dd></div>
+            <div><dt>Вода за един човек</dt><dd id="out-water"></dd></div>
+          </dl>
+          <p id="out-note" class="note"></p>
+          <p id="out-advice" class="note" aria-live="polite"></p>
+        </aside>
+      </div>
     </div>
   </main>
 

@@ -11,9 +11,24 @@
 <body>
   <a class="skip" href="#main">Към съдържанието</a>
   <header class="site-header">
-    <div class="weather-ticker" aria-label="Текущи температури в районите на маршрутите">
-      <div id="weather-ticker-track" class="weather-ticker-track">
-        <span class="ticker-item">Зареждам актуални температури за районите...</span>
+    <div id="mountain-weather-bar" class="mwb" aria-label="Планинско време на живо">
+      <div class="mwb-inner">
+        <div class="mwb-top">
+          <div class="mwb-title-wrap">
+            <span class="mwb-icon" aria-hidden="true">⛅</span>
+            <span class="mwb-title">ПЛАНИНСКО ВРЕМЕ</span>
+            <span class="mwb-badge">LIVE WEATHER</span>
+          </div>
+          <span id="mwb-updated" class="mwb-updated">Зареждане...</span>
+        </div>
+
+        <div id="mwb-cards" class="mwb-cards" role="list">
+          <div class="mwb-card mwb-loading" role="listitem">
+            <span>Зареждам метеорологични данни...</span>
+          </div>
+        </div>
+
+        <p class="mwb-sub">Метеорологични данни за избрани планински локации</p>
       </div>
     </div>
     <div class="bar">
