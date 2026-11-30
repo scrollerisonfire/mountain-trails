@@ -11,6 +11,11 @@
 <body>
   <a class="skip" href="#main">Към съдържанието</a>
   <header class="site-header">
+    <div class="weather-ticker" aria-label="Текущи температури в районите на маршрутите">
+    <div id="weather-ticker-track" class="weather-ticker-track">
+      <span class="ticker-item">Зареждам актуални температури за районите...</span>
+    </div>
+  </div>
     <div class="bar">
       <a class="brand" href="index.html">Планински пътеки</a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Меню</button>
@@ -46,6 +51,10 @@
             <option value="vihren" data-km="14" data-gain="1100">Вихрен, Пирин</option>
             <option value="musala" data-km="17" data-gain="1000">Мусала, Рила</option>
           </select>
+        </div>
+        <div class="field">
+          <button type="button" id="fetch-weather" class="btn btn-dark">Провери времето за района</button>
+          <p id="weather-status" class="note" aria-live="polite">Избери готов маршрут и натисни бутона за прогноза.</p>
         </div>
         <div class="row">
           <div class="field">
@@ -91,14 +100,13 @@
           <div><dt>Вода за един човек</dt><dd id="out-water"></dd></div>
         </dl>
         <p id="out-note" class="note"></p>
+        <p id="out-advice" class="note" aria-live="polite"></p>
       </aside>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Учебен проект по CITB558, Пламен Ганчев.</p>
-      <p>Данните за маршрутите са примерни.</p>
     </div>
   </footer>
 </body>

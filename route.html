@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Разказ на екскурзовод, история и интересни факти за избрания планински маршрут.">
+  <title>Планински пътеки: разказ на екскурзовода</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Към съдържанието</a>
+  <header class="site-header">
+    <div class="weather-ticker" aria-label="Текущи температури в районите на маршрутите">
+    <div id="weather-ticker-track" class="weather-ticker-track">
+      <span class="ticker-item">Зареждам актуални температури за районите...</span>
+    </div>
+  </div>
+    <div class="bar">
+      <a class="brand" href="index.html">Планински пътеки</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav id="menu" class="menu" aria-label="Основна навигация">
+        <ul>
+          <li><a href="index.html">Начало</a></li>
+          <li><a href="routes.html" aria-current="page">Маршрути</a></li>
+          <li><a href="planner.html">Планиране</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p id="guide-badge" class="eyebrow">Разказ на екскурзовода</p>
+        <h1 id="guide-title">Зареждане на маршрута...</h1>
+        <p id="guide-subtitle">Подготвяме бележките за терена, историята и особеностите на мястото.</p>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-top: 1.5rem; padding-bottom: 2rem;">
+      <div id="guide-loading" class="panel" role="status" aria-live="polite">
+        <p>Зареждаме страницата за маршрута...</p>
+      </div>
+
+      <article id="guide-content" class="panel" hidden>
+        <figure id="guide-media" style="margin: 0 0 1.25rem 0;">
+          <img id="guide-photo" src="" alt="" style="width: 100%; max-height: 380px; object-fit: cover; border-radius: 10px;" hidden>
+          <div id="guide-fallback-art" style="padding: 1.5rem; border-radius: 10px; background: var(--mist, #eef3f0); border: 1px solid rgba(0,0,0,0.08);">
+            <strong id="guide-art-label"></strong>
+            <p id="guide-art-sub" class="note" style="margin: 0.35rem 0 0 0;"></p>
+          </div>
+          <figcaption id="guide-caption" class="note" style="margin-top: 0.5rem;"></figcaption>
+        </figure>
+
+        <p id="guide-stats" class="note"></p>
+
+        <h2>Словото на екскурзовода</h2>
+        <p id="guide-story"></p>
+
+        <h3>Любопитни неща, които си струва да знаеш</h3>
+        <ul id="guide-facts"></ul>
+
+        <h3>Бележка за времето и подготовката</h3>
+        <p id="guide-tip" class="note"></p>
+
+        <div class="field" style="margin-top: 1rem;">
+          <button type="button" id="guide-weather-btn" class="btn btn-dark">Провери времето в момента</button>
+          <p id="guide-weather" class="note" aria-live="polite" style="margin-top: 0.5rem;"></p>
+        </div>
+
+        <div class="btns" style="margin-top: 1.25rem;">
+          <a id="guide-plan-link" class="btn btn-primary" href="planner.html">Планирай този маршрут</a>
+          <a class="btn btn-dark" href="routes.html">Обратно към маршрутите</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+    </div>
+  </footer>
+</body>
+</html>

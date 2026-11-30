@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Шест примерни планински маршрута с търсене, филтър по трудност и подреждане.">
+  <meta name="description" content="Шест планински маршрута с търсене, филтър по трудност, подреждане и страница с екскурзовод.">
   <title>Планински пътеки: маршрути</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -11,6 +11,11 @@
 <body>
   <a class="skip" href="#main">Към съдържанието</a>
   <header class="site-header">
+    <div class="weather-ticker" aria-label="Текущи температури в районите на маршрутите">
+      <div id="weather-ticker-track" class="weather-ticker-track">
+        <span class="ticker-item">Зареждам актуални температури за районите...</span>
+      </div>
+    </div>
     <div class="bar">
       <a class="brand" href="index.html">Планински пътеки</a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Меню</button>
@@ -28,7 +33,7 @@
     <section class="page-head">
       <div class="wrap">
         <h1>Маршрути</h1>
-        <p>Търси по име, избери трудност и подреди маршрутите. Данните са примерни.</p>
+        <p>Търси по име, избери трудност, подреди маршрутите и отвори страница за разказ от екскурзовод.</p>
       </div>
     </section>
 
@@ -50,6 +55,7 @@
         <div class="field">
           <label for="sort">Подреждане</label>
           <select id="sort" name="sort">
+            <option value="default" selected>По трудност (лесни към трудни)</option>
             <option value="name">По име</option>
             <option value="km-asc">По дължина, възходящо</option>
             <option value="km-desc">По дължина, низходящо</option>
@@ -65,42 +71,42 @@
         <div id="route-list" class="grid">
           <article class="route" data-difficulty="easy" data-name="Черни връх, Витоша" data-km="12" data-gain="500">
             <p class="tag tag-easy">Лесен</p>
-            <h3>Черни връх, Витоша</h3>
+            <h3><a href="route.html?id=chernivrah">Черни връх, Витоша</a></h3>
             <p>Най-високият връх на Витоша е 2290 м. Широка пътека за еднодневна разходка от София.</p>
             <meter min="0" max="20" value="12" aria-label="Дължина 12 км">12 км</meter>
             <p class="meta"><span>12 км</span><span>около 500 м изкачване</span></p>
           </article>
           <article class="route" data-difficulty="easy" data-name="Белоградчишки скали" data-km="5" data-gain="150">
             <p class="tag tag-easy">Лесен</p>
-            <h3>Белоградчишки скали</h3>
+            <h3><a href="route.html?id=belogradchik">Белоградчишки скали</a></h3>
             <p>Къса обиколка сред скални форми, подходяща за семейства и за ранна пролет.</p>
             <meter min="0" max="20" value="5" aria-label="Дължина 5 км">5 км</meter>
             <p class="meta"><span>5 км</span><span>около 150 м изкачване</span></p>
           </article>
           <article class="route" data-difficulty="medium" data-name="Седемте рилски езера" data-km="10" data-gain="450">
             <p class="tag tag-medium">Среден</p>
-            <h3>Седемте рилски езера</h3>
+            <h3><a href="route.html?id=ezera">Седемте рилски езера</a></h3>
             <p>Пътека по стъпала на ледников циркус с изкачване и гледки към всички езера.</p>
             <meter min="0" max="20" value="10" aria-label="Дължина 10 км">10 км</meter>
             <p class="meta"><span>10 км</span><span>около 450 м изкачване</span></p>
           </article>
           <article class="route" data-difficulty="medium" data-name="Мальовица, Рила" data-km="11" data-gain="800">
             <p class="tag tag-medium">Среден</p>
-            <h3>Мальовица, Рила</h3>
+            <h3><a href="route.html?id=malyovitsa">Мальовица, Рила</a></h3>
             <p>Връх с височина 2729 м и стръмно изкачване, за което е нужна добра кондиция.</p>
             <meter min="0" max="20" value="11" aria-label="Дължина 11 км">11 км</meter>
             <p class="meta"><span>11 км</span><span>около 800 м изкачване</span></p>
           </article>
           <article class="route" data-difficulty="hard" data-name="Вихрен, Пирин" data-km="14" data-gain="1100">
             <p class="tag tag-hard">Труден</p>
-            <h3>Вихрен, Пирин</h3>
+            <h3><a href="route.html?id=vihren">Вихрен, Пирин</a></h3>
             <p>Върхът е висок 2914 м и маршрутът изисква ранен старт и добра подготовка.</p>
             <meter min="0" max="20" value="14" aria-label="Дължина 14 км">14 км</meter>
             <p class="meta"><span>14 км</span><span>около 1100 м изкачване</span></p>
           </article>
           <article class="route" data-difficulty="hard" data-name="Мусала, Рила" data-km="17" data-gain="1000">
             <p class="tag tag-hard">Труден</p>
-            <h3>Мусала, Рила</h3>
+            <h3><a href="route.html?id=musala">Мусала, Рила</a></h3>
             <p>Най-високият връх на Балканите е 2925 м. Дългото изкачване е за подготвени туристи.</p>
             <meter min="0" max="20" value="17" aria-label="Дължина 17 км">17 км</meter>
             <p class="meta"><span>17 км</span><span>около 1000 м изкачване</span></p>
@@ -113,8 +119,6 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Учебен проект по CITB558, Пламен Ганчев.</p>
-      <p>Данните за маршрутите са примерни.</p>
     </div>
   </footer>
 </body>
