@@ -1,187 +1,187 @@
-document.addEventListener("DOMContentLoaded", function () {
-  initDifficultyFilter();
-  initHikeCalculator();
-});
+'use strict';
 
-function initDifficultyFilter() {
-  var buttons = document.querySelectorAll(".filter-btn");
-  var cards = document.querySelectorAll(".route-card");
-  var countEl = document.getElementById("routes-count");
+document.documentElement.classList.add('js');
 
-  if (!buttons.length || !cards.length) {
+function initMenu() {
+  var button = document.querySelector('.menu-btn');
+  var menu = document.getElementById('menu');
+
+  if (!button || !menu) {
     return;
   }
 
-  if (countEl) {
-    countEl.setAttribute("aria-live", "polite");
-  }
-
-  function setPressed(activeButton) {
-    buttons.forEach(function (btn) {
-      var isActive = btn === activeButton;
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-pressed", String(isActive));
-    });
-  }
-
-  function applyFilter(selectedDifficulty) {
-    var visibleCount = 0;
-
-    cards.forEach(function (card) {
-      var cardDifficulty = card.getAttribute("data-difficulty");
-      var matches = selectedDifficulty === "all" || cardDifficulty === selectedDifficulty;
-
-      if (matches) {
-        card.classList.remove("hidden");
-        visibleCount += 1;
-      } else {
-        card.classList.add("hidden");
-      }
-    });
-
-    if (countEl) {
-      countEl.textContent = "Показани маршрути: " + visibleCount + " от " + cards.length;
-    }
-  }
-
-  buttons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      setPressed(button);
-      applyFilter(button.getAttribute("data-difficulty"));
-    });
+  button.addEventListener('click', function () {
+    var isOpen = menu.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(isOpen));
   });
-
-  var initialButton = document.querySelector(".filter-btn.active") || buttons[0];
-  setPressed(initialButton);
-  applyFilter(initialButton.getAttribute("data-difficulty") || "all");
 }
 
-function initHikeCalculator() {
-  var form = document.getElementById("hike-form");
-  var resetBtn = document.getElementById("reset-btn");
+function initRoutes() {
+  var form = document.getElementById('filters');
+  var list = document.getElementById('route-list');
+
+  if (!form || !list) {
+    return;
+  }
+
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.route'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+
+  var sorters = {
+    'name': function (a, b) { return a.dataset.name.localeCompare(b.dataset.name, 'bg'); },
+    'km-asc': function (a, b) { return a.dataset.km - b.dataset.km; },
+    'km-desc': function (a, b) { return b.dataset.km - a.dataset.km; },
+    'gain-desc': function (a, b) { return b.dataset.gain - a.dataset.gain; }
+  };
+
+  function update() {
+    var query = form.elements['q'].value.trim().toLowerCase();
+    var difficulty = form.elements['difficulty'].value;
+    var visible = 0;
+
+    cards.slice().sort(sorters[form.elements['sort'].value]).forEach(function (card) {
+      var matches = (difficulty === 'all' || card.dataset.difficulty === difficulty) &&
+        card.dataset.name.toLowerCase().indexOf(query) !== -1;
+
+      card.hidden = !matches;
+      if (matches) {
+        visible += 1;
+      }
+      list.appendChild(card);
+    });
+
+    count.textContent = 'Показани: ' + visible + ' от ' + cards.length;
+    empty.hidden = visible !== 0;
+  }
+
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', function (event) { event.preventDefault(); });
+  form.addEventListener('reset', function () { window.setTimeout(update, 0); });
+  update();
+}
+
+/* Калкулатор за време, пристигане и вода */
+function initPlanner() {
+  var form = document.getElementById('hike-form');
 
   if (!form) {
     return;
   }
 
-  var distanceInput = document.getElementById("distance-km");
-  var elevationInput = document.getElementById("elevation-m");
-  var paceSelect = document.getElementById("pace-level");
-  var tempInput = document.getElementById("temperature-c");
-
-  var placeholderEl = document.getElementById("result-placeholder");
-  var resultBox = document.getElementById("result-box");
-  var timeOutput = document.getElementById("estimated-time");
-  var waterOutput = document.getElementById("recommended-water");
-  var notesOutput = document.getElementById("result-notes");
-  var errorEl = document.getElementById("form-error");
-
-  var paceSpeeds = {
-    leisure: 3.5,
-    standard: 4.5,
-    fast: 5.5
-  };
-
-  // Границите се четат от атрибутите min и max на полетата във формата,
-  // така че HTML и JavaScript винаги проверяват едни и същи стойности.
-  function readLimits(input) {
-    return { min: parseFloat(input.min), max: parseFloat(input.max) };
-  }
-
-  function inRange(value, limits) {
-    return !Number.isNaN(value) && value >= limits.min && value <= limits.max;
-  }
+  var fields = form.elements;
+  var speeds = { leisure: 3.5, standard: 4.5, fast: 5.5 };
+  var placeholder = document.getElementById('placeholder');
+  var errorBox = document.getElementById('form-error');
+  var resultBox = document.getElementById('result-box');
+  var note = document.getElementById('out-note');
 
   function bg(number) {
-    return String(number).replace(".", ",");
+    return String(number).replace('.', ',');
   }
 
-  function formatDuration(totalHours) {
-    var totalMinutes = Math.round(totalHours * 60);
-    var hours = Math.floor(totalMinutes / 60);
-    var minutes = totalMinutes % 60;
-
-    if (hours === 0) {
-      return minutes + " мин";
-    }
-    return hours + " ч " + minutes + " мин";
+  function pad(number) {
+    return (number < 10 ? '0' : '') + number;
   }
 
   function showError(message) {
-    errorEl.textContent = message;
-    errorEl.classList.remove("hidden");
-    resultBox.classList.add("hidden");
-    placeholderEl.classList.add("hidden");
+    errorBox.textContent = message;
+    errorBox.hidden = false;
+    resultBox.hidden = true;
+    placeholder.hidden = true;
+    note.textContent = '';
   }
 
-  function clearError() {
-    errorEl.textContent = "";
-    errorEl.classList.add("hidden");
-  }
+  fields['preset'].addEventListener('change', function () {
+    var option = fields['preset'].selectedOptions[0];
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    clearError();
-
-    var distance = parseFloat(distanceInput.value);
-    var elevation = parseFloat(elevationInput.value);
-    var temperature = parseFloat(tempInput.value);
-    var paceKey = paceSelect.value;
-    var baseSpeed = paceSpeeds[paceKey] || 4.5;
-
-    var distanceLimits = readLimits(distanceInput);
-    var elevationLimits = readLimits(elevationInput);
-    var temperatureLimits = readLimits(tempInput);
-
-    if (!inRange(distance, distanceLimits)) {
-      showError("Разстоянието трябва да е между " + bg(distanceLimits.min) +
-        " и " + bg(distanceLimits.max) + " км.");
-      return;
+    if (option && option.dataset.km) {
+      fields['distance'].value = option.dataset.km;
+      fields['elevation'].value = option.dataset.gain;
     }
-
-    if (!inRange(elevation, elevationLimits)) {
-      showError("Денивелацията трябва да е между " + bg(elevationLimits.min) +
-        " и " + bg(elevationLimits.max) + " м.");
-      return;
-    }
-
-    if (!inRange(temperature, temperatureLimits)) {
-      showError("Температурата трябва да е между " + bg(temperatureLimits.min) +
-        "°C и " + bg(temperatureLimits.max) + "°C.");
-      return;
-    }
-
-    // Модел, вдъхновен от правилото на Найсмит: време за разстоянието при избраната
-    // базова скорост плюс един час на всеки 600 м изкачване.
-    var totalHours = (distance / baseSpeed) + (elevation / 600);
-
-    var tempFactor = 1.0;
-    if (temperature >= 28) {
-      tempFactor = 1.35;
-    } else if (temperature >= 22) {
-      tempFactor = 1.15;
-    } else if (temperature <= 5) {
-      tempFactor = 0.85;
-    }
-
-    var liters = Math.max(0.5, totalHours * 0.35 * tempFactor);
-    var roundedLiters = (Math.round(liters * 10) / 10).toFixed(1);
-
-    placeholderEl.classList.add("hidden");
-    resultBox.classList.remove("hidden");
-
-    timeOutput.textContent = formatDuration(totalHours);
-    waterOutput.textContent = roundedLiters + " л";
-    notesOutput.textContent =
-      "Моделът е вдъхновен от правилото на Найсмит. Стойностите са примерни и не включват " +
-      "по-дълги почивки, пресечен терен или индивидуални нужди.";
   });
 
-  if (resetBtn) {
-    resetBtn.addEventListener("click", function () {
-      clearError();
-      resultBox.classList.add("hidden");
-      placeholderEl.classList.remove("hidden");
-    });
-  }
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    errorBox.hidden = true;
+
+    // Границите се четат от атрибутите min и max на полетата,
+    // така че HTML и JavaScript проверяват едни и същи стойности.
+    var checks = [
+      [fields['distance'], 'Разстоянието', 'км'],
+      [fields['elevation'], 'Денивелацията', 'м'],
+      [fields['temperature'], 'Температурата', '°C']
+    ];
+
+    for (var i = 0; i < checks.length; i += 1) {
+      var input = checks[i][0];
+      var value = parseFloat(input.value);
+      var min = parseFloat(input.min);
+      var max = parseFloat(input.max);
+
+      if (Number.isNaN(value) || value < min || value > max) {
+        showError(checks[i][1] + ' трябва да е между ' + bg(min) + ' и ' + bg(max) + ' ' + checks[i][2] + '.');
+        return;
+      }
+    }
+
+    var startParts = fields['start'].value.split(':');
+    if (startParts.length !== 2) {
+      showError('Въведете час на тръгване.');
+      return;
+    }
+
+    var distance = parseFloat(fields['distance'].value);
+    var elevation = parseFloat(fields['elevation'].value);
+    var temperature = parseFloat(fields['temperature'].value);
+
+    // Модел, вдъхновен от правилото на Найсмит: време за разстоянието
+    // при избраната скорост плюс един час на всеки 600 м изкачване.
+    var hours = distance / speeds[fields['pace'].value] + elevation / 600;
+    var minutes = Math.round(hours * 60);
+
+    var factor = 1;
+    if (temperature >= 28) {
+      factor = 1.35;
+    } else if (temperature >= 22) {
+      factor = 1.15;
+    } else if (temperature <= 5) {
+      factor = 0.85;
+    }
+    var water = (Math.round(Math.max(0.5, hours * 0.35 * factor) * 10) / 10).toFixed(1);
+
+    var arrival = Number(startParts[0]) * 60 + Number(startParts[1]) + minutes;
+    var nextDay = arrival >= 1440;
+    arrival = arrival % 1440;
+
+    var duration = Math.floor(minutes / 60) > 0
+      ? Math.floor(minutes / 60) + ' ч ' + (minutes % 60) + ' мин'
+      : minutes + ' мин';
+
+    document.getElementById('out-time').textContent = duration;
+    document.getElementById('out-arrival').textContent =
+      pad(Math.floor(arrival / 60)) + ':' + pad(arrival % 60) + (nextDay ? ' (на следващия ден)' : '');
+    document.getElementById('out-water').textContent = bg(water) + ' л';
+
+    note.textContent = (nextDay || arrival >= 19 * 60)
+      ? 'Пристигането е късно вечерта. Тръгнете по-рано или изберете по-кратък маршрут.'
+      : 'Моделът е вдъхновен от правилото на Найсмит. Стойностите са примерни и не включват почивки.';
+
+    placeholder.hidden = true;
+    resultBox.hidden = false;
+  });
+
+  form.addEventListener('reset', function () {
+    errorBox.hidden = true;
+    resultBox.hidden = true;
+    placeholder.hidden = false;
+    note.textContent = '';
+  });
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+  initMenu();
+  initRoutes();
+  initPlanner();
+});

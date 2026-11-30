@@ -2,102 +2,119 @@
 <html lang="bg">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Планински пътеки — Маршрути</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Шест примерни планински маршрута с търсене, филтър по трудност и подреждане.">
+  <title>Планински пътеки: маршрути</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Към съдържанието</a>
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">Планински пътеки</a>
-      <nav aria-label="Основна навигация">
-        <ul class="nav-list">
+    <div class="bar">
+      <a class="brand" href="index.html">Планински пътеки</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav id="menu" class="menu" aria-label="Основна навигация">
+        <ul>
           <li><a href="index.html">Начало</a></li>
-          <li><a href="routes.html" class="active">Маршрути</a></li>
+          <li><a href="routes.html" aria-current="page">Маршрути</a></li>
           <li><a href="planner.html">Планиране</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="container page-section">
-    <section class="page-intro">
-      <h1>Планински маршрути</h1>
-      <p>Изберете ниво на трудност, за да филтрирате примерните маршрути. Данните за разстояние и денивелация са примерни.</p>
-    </section>
-
-    <section aria-label="Филтриране на маршрути" class="filter-panel">
-      <span class="filter-label">Трудност:</span>
-      <div class="filter-buttons" role="group" aria-label="Филтър по трудност">
-        <button type="button" class="filter-btn active" data-difficulty="all">Всички</button>
-        <button type="button" class="filter-btn" data-difficulty="easy">Лесен</button>
-        <button type="button" class="filter-btn" data-difficulty="medium">Среден</button>
-        <button type="button" class="filter-btn" data-difficulty="hard">Тежък</button>
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Маршрути</h1>
+        <p>Търси по име, избери трудност и подреди маршрутите. Данните са примерни.</p>
       </div>
     </section>
 
-    <section aria-label="Списък с маршрути">
-      <div id="routes-list" class="grid-2">
-        <article class="card route-card" data-difficulty="easy">
-          <div class="card-header">
-            <h2>Витоша: Златните мостове — хижа Кумата</h2>
-            <span class="badge badge-easy">Лесен</span>
+    <div class="layout">
+      <form id="filters" class="panel filters" aria-label="Филтри за маршрутите">
+        <div class="field">
+          <label for="q">Търсене по име</label>
+          <input type="search" id="q" name="q" placeholder="Напр. Мусала" autocomplete="off">
+        </div>
+        <fieldset>
+          <legend>Трудност</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="difficulty" value="all" checked><span>Всички</span></label>
+            <label class="chip"><input type="radio" name="difficulty" value="easy"><span>Лесни</span></label>
+            <label class="chip"><input type="radio" name="difficulty" value="medium"><span>Средни</span></label>
+            <label class="chip"><input type="radio" name="difficulty" value="hard"><span>Трудни</span></label>
           </div>
-          <p>Широка горска пътека с плавен наклон, подходяща за начинаещи и спокойна разходка.</p>
-          <ul class="route-meta">
-            <li><strong>Дистанция:</strong> 4.8 км (в една посока)</li>
-            <li><strong>Изкачване:</strong> +310 м</li>
-            <li><strong>Ориентировъчно време:</strong> ~1 ч 45 мин</li>
-          </ul>
-        </article>
+        </fieldset>
+        <div class="field">
+          <label for="sort">Подреждане</label>
+          <select id="sort" name="sort">
+            <option value="name">По име</option>
+            <option value="km-asc">По дължина, възходящо</option>
+            <option value="km-desc">По дължина, низходящо</option>
+            <option value="gain-desc">По денивелация, низходящо</option>
+          </select>
+        </div>
+        <button type="reset" class="btn btn-dark">Изчисти филтрите</button>
+      </form>
 
-        <article class="card route-card" data-difficulty="medium">
-          <div class="card-header">
-            <h2>Рила: Седемте рилски езера (панорамен кръг)</h2>
-            <span class="badge badge-medium">Среден</span>
-          </div>
-          <p>Високопланински маршрут покрай ледникови езера с променлив терен и открити участъци.</p>
-          <ul class="route-meta">
-            <li><strong>Дистанция:</strong> 10.5 км</li>
-            <li><strong>Изкачване:</strong> +680 м</li>
-            <li><strong>Ориентировъчно време:</strong> ~4 ч 15 мин</li>
-          </ul>
-        </article>
-
-        <article class="card route-card" data-difficulty="medium">
-          <div class="card-header">
-            <h2>Стара планина: хижа Плевен — връх Ботев</h2>
-            <span class="badge badge-medium">Среден</span>
-          </div>
-          <p>Продължително изкачване през букови гори към билото и най-високия връх в Стара планина.</p>
-          <ul class="route-meta">
-            <li><strong>Дистанция:</strong> 12.2 км (в една посока)</li>
-            <li><strong>Изкачване:</strong> +1150 м</li>
-            <li><strong>Ориентировъчно време:</strong> ~5 ч 30 мин</li>
-          </ul>
-        </article>
-
-        <article class="card route-card" data-difficulty="hard">
-          <div class="card-header">
-            <h2>Пирин: хижа Вихрен — връх Вихрен</h2>
-            <span class="badge badge-hard">Тежък</span>
-          </div>
-          <p>Стръмен скалист маршрут с изискващи внимание участъци и сериозна денивелация.</p>
-          <ul class="route-meta">
-            <li><strong>Дистанция:</strong> 9.4 км (в една посока)</li>
-            <li><strong>Изкачване:</strong> +960 м</li>
-            <li><strong>Ориентировъчно време:</strong> ~4 ч 45 мин</li>
-          </ul>
-        </article>
-      </div>
-      <p id="routes-count" class="status-text" aria-live="polite"></p>
-    </section>
+      <section aria-labelledby="list-title">
+        <h2 id="list-title">Списък с маршрути</h2>
+        <p id="count" class="count" role="status">Показани: 6 от 6</p>
+        <div id="route-list" class="grid">
+          <article class="route" data-difficulty="easy" data-name="Черни връх, Витоша" data-km="12" data-gain="500">
+            <p class="tag tag-easy">Лесен</p>
+            <h3>Черни връх, Витоша</h3>
+            <p>Най-високият връх на Витоша е 2290 м. Широка пътека за еднодневна разходка от София.</p>
+            <meter min="0" max="20" value="12" aria-label="Дължина 12 км">12 км</meter>
+            <p class="meta"><span>12 км</span><span>около 500 м изкачване</span></p>
+          </article>
+          <article class="route" data-difficulty="easy" data-name="Белоградчишки скали" data-km="5" data-gain="150">
+            <p class="tag tag-easy">Лесен</p>
+            <h3>Белоградчишки скали</h3>
+            <p>Къса обиколка сред скални форми, подходяща за семейства и за ранна пролет.</p>
+            <meter min="0" max="20" value="5" aria-label="Дължина 5 км">5 км</meter>
+            <p class="meta"><span>5 км</span><span>около 150 м изкачване</span></p>
+          </article>
+          <article class="route" data-difficulty="medium" data-name="Седемте рилски езера" data-km="10" data-gain="450">
+            <p class="tag tag-medium">Среден</p>
+            <h3>Седемте рилски езера</h3>
+            <p>Пътека по стъпала на ледников циркус с изкачване и гледки към всички езера.</p>
+            <meter min="0" max="20" value="10" aria-label="Дължина 10 км">10 км</meter>
+            <p class="meta"><span>10 км</span><span>около 450 м изкачване</span></p>
+          </article>
+          <article class="route" data-difficulty="medium" data-name="Мальовица, Рила" data-km="11" data-gain="800">
+            <p class="tag tag-medium">Среден</p>
+            <h3>Мальовица, Рила</h3>
+            <p>Връх с височина 2729 м и стръмно изкачване, за което е нужна добра кондиция.</p>
+            <meter min="0" max="20" value="11" aria-label="Дължина 11 км">11 км</meter>
+            <p class="meta"><span>11 км</span><span>около 800 м изкачване</span></p>
+          </article>
+          <article class="route" data-difficulty="hard" data-name="Вихрен, Пирин" data-km="14" data-gain="1100">
+            <p class="tag tag-hard">Труден</p>
+            <h3>Вихрен, Пирин</h3>
+            <p>Върхът е висок 2914 м и маршрутът изисква ранен старт и добра подготовка.</p>
+            <meter min="0" max="20" value="14" aria-label="Дължина 14 км">14 км</meter>
+            <p class="meta"><span>14 км</span><span>около 1100 м изкачване</span></p>
+          </article>
+          <article class="route" data-difficulty="hard" data-name="Мусала, Рила" data-km="17" data-gain="1000">
+            <p class="tag tag-hard">Труден</p>
+            <h3>Мусала, Рила</h3>
+            <p>Най-високият връх на Балканите е 2925 м. Дългото изкачване е за подготвени туристи.</p>
+            <meter min="0" max="20" value="17" aria-label="Дължина 17 км">17 км</meter>
+            <p class="meta"><span>17 км</span><span>около 1000 м изкачване</span></p>
+          </article>
+        </div>
+        <p id="empty" class="panel" hidden>Няма маршрути по зададените филтри.</p>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Учебен проект по CITB558 „Web-програмиране с HTML и JavaScript“ — НБУ.</p>
+    <div class="footer-inner">
+      <p>Учебен проект по CITB558, Пламен Ганчев.</p>
+      <p>Данните за маршрутите са примерни.</p>
     </div>
   </footer>
 </body>

@@ -2,18 +2,21 @@
 <html lang="bg">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Планински пътеки — Начало</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пътеводител за планински преходи в България с филтри и калкулатор за време и вода.">
+  <title>Планински пътеки: начало</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Към съдържанието</a>
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">Планински пътеки</a>
-      <nav aria-label="Основна навигация">
-        <ul class="nav-list">
-          <li><a href="index.html" class="active">Начало</a></li>
+    <div class="bar">
+      <a class="brand" href="index.html">Планински пътеки</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav id="menu" class="menu" aria-label="Основна навигация">
+        <ul>
+          <li><a href="index.html" aria-current="page">Начало</a></li>
           <li><a href="routes.html">Маршрути</a></li>
           <li><a href="planner.html">Планиране</a></li>
         </ul>
@@ -21,47 +24,66 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
-      <div class="container hero-content">
-        <h1>Открийте българските планински маршрути</h1>
-        <p>Практически пътеводител за пешеходни преходи с филтриране по трудност и калкулатор за ориентировъчно време и количество вода.</p>
-        <div class="hero-actions">
-          <a href="routes.html" class="btn btn-primary">Разгледай маршрутите</a>
-          <a href="planner.html" class="btn btn-secondary">Изчисли преход</a>
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Планините на България, преди да тръгнеш</h1>
+          <p class="lead">Избери маршрут по трудност и изчисли колко време и вода да планираш за прехода.</p>
+          <div class="btns">
+            <a class="btn btn-primary" href="routes.html">Разгледай маршрутите</a>
+            <a class="btn btn-ghost" href="planner.html">Изчисли прехода</a>
+          </div>
         </div>
+        <aside class="feature" aria-labelledby="feature-title">
+          <p class="tag tag-hard">Труден</p>
+          <h2 id="feature-title">Маршрут на седмицата: Мусала</h2>
+          <p>Най-високият връх на Балканите е 2925 м. Тръгни рано и провери времето.</p>
+          <a class="btn btn-primary" href="planner.html">Планирай изкачването</a>
+        </aside>
       </div>
     </section>
 
-    <section class="features container">
-      <h2>Какво включва сайтът</h2>
-      <div class="grid-3">
-        <article class="card">
-          <h3>Каталог с маршрути</h3>
-          <p>Примерни маршрути с информация за дистанция, денивелация и ниво на трудност с бързо филтриране в реално време.</p>
-        </article>
-        <article class="card">
-          <h3>Калкулатор за преход</h3>
-          <p>Изчислява ориентировъчно време за движение по модел, вдъхновен от правилото на Найсмит (разстояние при избрана скорост плюс един час на всеки 600 м изкачване), и препоръчителна вода.</p>
-        </article>
-        <article class="card">
-          <h3>Адаптивен дизайн</h3>
-          <p>Изграден с гъвкави решетки и относителни мерни единици, така че да изглежда добре на компютър, таблет и телефон.</p>
-        </article>
-      </div>
+    <ul class="stats" aria-label="Сайтът в числа">
+      <li><strong>6</strong><span>маршрута</span></li>
+      <li><strong>2925 м</strong><span>най-висок връх</span></li>
+      <li><strong>3</strong><span>нива на трудност</span></li>
+      <li><strong>1</strong><span>калкулатор за преход</span></li>
+    </ul>
+
+    <section class="wrap section" aria-labelledby="how-title">
+      <h2 id="how-title">Как работи</h2>
+      <ol class="steps">
+        <li class="panel"><p class="num">01</p><h3>Разгледай</h3><p>Шест примерни маршрута с дължина, денивелация и трудност.</p></li>
+        <li class="panel"><p class="num">02</p><h3>Филтрирай</h3><p>Търси по име, избери трудност и подреди по дължина или денивелация.</p></li>
+        <li class="panel"><p class="num">03</p><h3>Планирай</h3><p>Въведи параметрите и виж времето, часа на пристигане и водата.</p></li>
+      </ol>
     </section>
 
-    <section class="safety-note">
-      <div class="container">
-        <h2>Важна бележка за безопасност</h2>
-        <p>Посочените данни за маршрутите и препоръките за екипировка са примерни с учебна цел. Преди всеки преход проверявайте актуалната метеорологична обстановка и зимните/летни условия в планината.</p>
+    <section class="wrap section" aria-labelledby="safe-title">
+      <div class="split">
+        <div>
+          <h2 id="safe-title">Тръгни подготвен</h2>
+          <p>Планината е красива, но времето се променя бързо. Проверявай прогнозата и се връщай, преди да се стъмни.</p>
+          <a class="btn btn-dark" href="routes.html">Избери маршрут</a>
+        </div>
+        <div class="panel">
+          <h3>Какво да вземеш</h3>
+          <ul class="checklist">
+            <li>Около 1,5 литра вода на човек.</li>
+            <li>Удобни обувки и дреха срещу вятър и дъжд.</li>
+            <li>Карта или офлайн навигация и зареден телефон.</li>
+            <li>Кажи на близки накъде тръгваш и кога ще се върнеш.</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Учебен проект по CITB558 „Web-програмиране с HTML и JavaScript“ — НБУ.</p>
+    <div class="footer-inner">
+      <p>Учебен проект по CITB558, Пламен Ганчев.</p>
+      <p>Данните за маршрутите са примерни.</p>
     </div>
   </footer>
 </body>
