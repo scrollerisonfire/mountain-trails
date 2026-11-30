@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Планински пътеки — Маршрути</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Планински пътеки</a>
+      <nav aria-label="Основна навигация">
+        <ul class="nav-list">
+          <li><a href="index.html">Начало</a></li>
+          <li><a href="routes.html" class="active">Маршрути</a></li>
+          <li><a href="planner.html">Планиране</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <section class="page-intro">
+      <h1>Планински маршрути</h1>
+      <p>Изберете ниво на трудност, за да филтрирате примерните маршрути. Данните за разстояние и денивелация са примерни.</p>
+    </section>
+
+    <section aria-label="Филтриране на маршрути" class="filter-panel">
+      <span class="filter-label">Трудност:</span>
+      <div class="filter-buttons" role="group" aria-label="Филтър по трудност">
+        <button type="button" class="filter-btn active" data-difficulty="all">Всички</button>
+        <button type="button" class="filter-btn" data-difficulty="easy">Лесен</button>
+        <button type="button" class="filter-btn" data-difficulty="medium">Среден</button>
+        <button type="button" class="filter-btn" data-difficulty="hard">Тежък</button>
+      </div>
+    </section>
+
+    <section aria-label="Списък с маршрути">
+      <div id="routes-list" class="grid-2">
+        <article class="card route-card" data-difficulty="easy">
+          <div class="card-header">
+            <h2>Витоша: Златните мостове — хижа Кумата</h2>
+            <span class="badge badge-easy">Лесен</span>
+          </div>
+          <p>Широка горска пътека с плавен наклон, подходяща за начинаещи и спокойна разходка.</p>
+          <ul class="route-meta">
+            <li><strong>Дистанция:</strong> 4.8 км (в една посока)</li>
+            <li><strong>Изкачване:</strong> +310 м</li>
+            <li><strong>Ориентировъчно време:</strong> ~1 ч 45 мин</li>
+          </ul>
+        </article>
+
+        <article class="card route-card" data-difficulty="medium">
+          <div class="card-header">
+            <h2>Рила: Седемте рилски езера (панорамен кръг)</h2>
+            <span class="badge badge-medium">Среден</span>
+          </div>
+          <p>Високопланински маршрут покрай ледникови езера с променлив терен и открити участъци.</p>
+          <ul class="route-meta">
+            <li><strong>Дистанция:</strong> 10.5 км</li>
+            <li><strong>Изкачване:</strong> +680 м</li>
+            <li><strong>Ориентировъчно време:</strong> ~4 ч 15 мин</li>
+          </ul>
+        </article>
+
+        <article class="card route-card" data-difficulty="medium">
+          <div class="card-header">
+            <h2>Стара планина: хижа Плевен — връх Ботев</h2>
+            <span class="badge badge-medium">Среден</span>
+          </div>
+          <p>Продължително изкачване през букови гори към билото и най-високия връх в Стара планина.</p>
+          <ul class="route-meta">
+            <li><strong>Дистанция:</strong> 12.2 км (в една посока)</li>
+            <li><strong>Изкачване:</strong> +1150 м</li>
+            <li><strong>Ориентировъчно време:</strong> ~5 ч 30 мин</li>
+          </ul>
+        </article>
+
+        <article class="card route-card" data-difficulty="hard">
+          <div class="card-header">
+            <h2>Пирин: хижа Вихрен — връх Вихрен</h2>
+            <span class="badge badge-hard">Тежък</span>
+          </div>
+          <p>Стръмен скалист маршрут с изискващи внимание участъци и сериозна денивелация.</p>
+          <ul class="route-meta">
+            <li><strong>Дистанция:</strong> 9.4 км (в една посока)</li>
+            <li><strong>Изкачване:</strong> +960 м</li>
+            <li><strong>Ориентировъчно време:</strong> ~4 ч 45 мин</li>
+          </ul>
+        </article>
+      </div>
+      <p id="routes-count" class="status-text" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Учебен проект по CITB558 „Web-програмиране с HTML и JavaScript“ — НБУ.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Планински пътеки — Планиране на преход</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Планински пътеки</a>
+      <nav aria-label="Основна навигация">
+        <ul class="nav-list">
+          <li><a href="index.html">Начало</a></li>
+          <li><a href="routes.html">Маршрути</a></li>
+          <li><a href="planner.html" class="active">Планиране</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <section class="page-intro">
+      <h1>Калкулатор за време и вода</h1>
+      <p>Въведете параметрите на прехода, за да получите ориентировъчно време за движение и препоръчително количество вода за един участник.</p>
+    </section>
+
+    <section class="planner-grid" aria-label="Форма и резултати от калкулатора">
+      <form id="hike-form" class="card form-card" novalidate>
+        <h2>Параметри на прехода</h2>
+
+        <div class="form-group">
+          <label for="distance-km">Разстояние (км)</label>
+          <input type="number" id="distance-km" name="distance" step="0.1" min="0.5" max="100" value="8.0" required>
+        </div>
+
+        <div class="form-group">
+          <label for="elevation-m">Положителна денивелация (м)</label>
+          <input type="number" id="elevation-m" name="elevation" step="10" min="0" max="5000" value="500" required>
+        </div>
+
+        <div class="form-group">
+          <label for="pace-level">Темпо на ходене</label>
+          <select id="pace-level" name="pace">
+            <option value="leisure">Спокойно (3.5 км/ч базово)</option>
+            <option value="standard" selected>Стандартно (4.5 км/ч базово)</option>
+            <option value="fast">Бързо (5.5 км/ч базово)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="temperature-c">Очаквана температура (°C)</label>
+          <input type="number" id="temperature-c" name="temperature" step="1" min="-15" max="45" value="20" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Изчисли</button>
+          <button type="reset" id="reset-btn" class="btn btn-secondary">Изчисти</button>
+        </div>
+      </form>
+
+      <aside class="card result-card" aria-live="polite">
+        <h2>Резултат</h2>
+        <p id="result-placeholder" class="muted-text">Попълнете стойностите и натиснете „Изчисли“.</p>
+        <div id="result-box" class="result-box hidden">
+          <p class="result-item">
+            <span>Ориентировъчно време:</span>
+            <strong id="estimated-time">—</strong>
+          </p>
+          <p class="result-item">
+            <span>Препоръчителна вода:</span>
+            <strong id="recommended-water">—</strong>
+          </p>
+          <p id="result-notes" class="muted-text"></p>
+        </div>
+        <p id="form-error" class="error-text hidden" role="alert"></p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Учебен проект по CITB558 „Web-програмиране с HTML и JavaScript“ — НБУ.</p>
+    </div>
+  </footer>
+</body>
+</html>
