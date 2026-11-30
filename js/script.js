@@ -428,7 +428,12 @@ function initWeatherTicker() {
   function renderCards(items) {
     cardsContainer.innerHTML = '';
 
-    items.forEach(function (entry) {
+    var track = document.createElement('div');
+    track.className = 'mwb-track';
+
+    var looped = items.concat(items);
+
+    looped.forEach(function (entry) {
       var card = document.createElement('article');
       card.className = 'mwb-card';
       card.setAttribute('role', 'listitem');
@@ -493,8 +498,10 @@ function initWeatherTicker() {
       card.appendChild(head);
       card.appendChild(main);
       card.appendChild(foot);
-      cardsContainer.appendChild(card);
+      track.appendChild(card);
     });
+
+    cardsContainer.appendChild(track);
   }
 
   function loadAll() {
